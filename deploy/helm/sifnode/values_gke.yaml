@@ -1,0 +1,24 @@
+#
+# GKE overrides for the sifnode chart.
+#
+# Applied on top of values.yaml whenever the deploy tooling is run with the
+# gcp provider (deploy/gke/deploy_gke.sh and the rake cluster:sifnode:*
+# tasks). Everything not set here inherits from values.yaml.
+#
+
+persistence:
+  # GCE Persistent Disk via the default "standard" storage class —
+  # the GCP counterpart of the AWS EBS setup.
+  storageClass: "standard"
+  size: 500Gi
+  accessMode: ReadWriteOnce
+
+sifnode:
+  service:
+    # GKE provisions a classic/L4 external load balancer per service,
+    # same as the AWS Network Load Balancer on the aws provider.
+    type: LoadBalancer
+
+service:
+  type: LoadBalancer
+  port: 26656
